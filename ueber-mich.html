@@ -302,6 +302,15 @@
   ];
   // Index der Kurven: Start, Casino, Grand Hotel Hairpin, Tunnel, Piscine, Ziel
   const CORNERS = [0, 14, 22, 33, 47, MONACO.length];
+  // Anteil der Rundenzeit bis zur jeweiligen Kurve (nach echten Sektorzeiten in Monaco:
+  // schnell bergauf bis Casino, langsam durch Hairpin und Portier, schnell im Tunnel)
+  const TIME_FRAC = [0, 0.245, 0.335, 0.455, 0.795, 1];
+  function timeAt(len){
+    let k = 0;
+    while (k < gateLens.length - 2 && len > gateLens[k + 1]) k++;
+    const f = Math.min(Math.max((len - gateLens[k]) / Math.max(gateLens[k + 1] - gateLens[k], 1), 0), 1);
+    return (TIME_FRAC[k] + (TIME_FRAC[k + 1] - TIME_FRAC[k]) * f) * RACE_TIME;
+  }
   const trackSvg = document.getElementById('trackSvg');
   const trackBand = document.getElementById('trackBand');
   const trackEdge = document.getElementById('trackEdge');
@@ -477,7 +486,7 @@
       racer.style.setProperty('--dir', dx < 0 ? -1 : 1);
     }
 
-    const t = progress * RACE_TIME;
+    const t = timeAt(curLen);
     clock.textContent = formatTime(t);
     if (raceTime) raceTime.textContent = formatTime(t);
 
@@ -514,7 +523,7 @@
       const passed = curLen >= gateLens[i] - 0.5;
       g.classList.toggle('passed', passed);
       const tEl = g.querySelector('.gate-time');
-      if (tEl) tEl.textContent = passed ? formatTime(gateLens[i] / totalLength * RACE_TIME) : '';
+      if (tEl) tEl.textContent = passed ? formatTime(TIME_FRAC[i] * RACE_TIME) : '';
     });
     const idx = sections.indexOf(current);
     checkpointEls.forEach((g, i) => g.classList.toggle('active', i === idx));
