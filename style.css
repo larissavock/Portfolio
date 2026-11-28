@@ -1979,7 +1979,7 @@ html.is-leaving body{ opacity: 0; transition: opacity 0.35s ease; }
 }
 .mail-send svg{ width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; transition: transform 0.4s var(--ease-out); }
 .mail-send:hover{ background: var(--red); transform: translateY(-2px); }
-.mail-send:hover svg{ transform: translate(3px, -3px); }
+.mail-send:hover svg{ transform: translateX(-3px); }
 .mail-hint{ font-size: 10.5px; letter-spacing: 0.08em; color: rgba(31,59,41,0.5); }
 @media (max-width: 1180px){
   .dt-contact .dt-photo{ width: 210px; }
@@ -2071,3 +2071,99 @@ html.is-leaving body{ opacity: 0; transition: opacity 0.35s ease; }
 .dt-contact .mail-body h1{ font-size: clamp(2.2rem, 3.8vw, 3.4rem); }
 .work-cat{ font: 700 10.5px/1 'Manrope', sans-serif; letter-spacing: 0.1em; padding: 6px 10px; }
 .carousel-gag{ margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(243,227,218,0.14); font-style: italic; color: rgba(243,227,218,0.85) !important; }
+
+/* =========================================================
+   ÜBER MICH — Formel-1-Thema (Monaco), aktiv mit body.theme-f1
+   ========================================================= */
+/* Kurven-Markierungen als Randsteine (Kerbs) */
+.theme-f1 .gate-poles{
+  width: 26px; height: 8px; bottom: -4px; border: none; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, rgba(243,227,218,0.55) 0 5px, rgba(193,127,118,0.55) 5px 10px);
+}
+.theme-f1 .gate-poles::before{ display: none; }
+.theme-f1 .gate.passed .gate-poles, .theme-f1 .starthaus .gate-poles{
+  background: repeating-linear-gradient(90deg, var(--cream) 0 5px, var(--red) 5px 10px);
+}
+.theme-f1 .gate.finish-gate .gate-poles{
+  width: 36px; height: 12px; bottom: -6px; border: none;
+  background-color: var(--cream);
+  background-image: linear-gradient(45deg, var(--black-deep) 25%, transparent 25%, transparent 75%, var(--black-deep) 75%),
+                    linear-gradient(45deg, var(--black-deep) 25%, transparent 25%, transparent 75%, var(--black-deep) 75%);
+  background-size: 6px 6px; background-position: 0 0, 3px 3px;
+}
+.theme-f1 .gate .gate-label, .theme-f1 .starthaus .gate-label{ top: -16px; }
+.theme-f1 .racer-tag{ font-size: 10px; letter-spacing: 0.12em; }
+.theme-f1 .hud-bib{ font-size: 13px; min-width: 42px; }
+.theme-f1 .rb-rank{ font-size: 16px; }
+
+/* Startampel */
+.start-lights{
+  display: inline-flex; gap: 10px; padding: 12px 16px; margin-bottom: 14px;
+  background: #0E1A12; border-radius: 8px; box-shadow: 0 14px 36px rgba(5,15,9,0.45);
+}
+.start-lights i{
+  width: 22px; height: 22px; border-radius: 50%; background: #2A1714;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.6); transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.start-lights i.on{ background: #E0524A; box-shadow: 0 0 14px rgba(224,82,74,0.8), inset 0 -2px 4px rgba(0,0,0,0.3); }
+.start-lights.go i{ background: #2A1714; box-shadow: inset 0 2px 4px rgba(0,0,0,0.6); }
+.theme-f1 .start-block{ display: flex; flex-direction: column; align-items: flex-end; }
+
+/* Monaco: Glitzern auf dem Wasser, Yachten schaukeln */
+.mc-glint{ animation: mcGlint 5s ease-in-out infinite alternate; }
+@keyframes mcGlint{ from{ opacity: 0.1; } to{ opacity: 0.28; } }
+.mc-yachts{ animation: mcBob 6s ease-in-out infinite alternate; }
+@keyframes mcBob{ from{ transform: translateY(0); } to{ transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce){ .mc-glint, .mc-yachts{ animation: none; } }
+@media (max-width: 700px){ .start-lights i{ width: 16px; height: 16px; } .start-lights{ gap: 7px; padding: 9px 12px; } }
+#welcome .monaco-bg{ -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); }
+/* F1: echte Streckenform als Hintergrund */
+.theme-f1 .track-band{ display: block; stroke: #0E1A12; stroke-width: 16; opacity: 0.55; }
+.theme-f1 .track-edge{ display: block; stroke: rgba(243,227,218,0.16); stroke-width: 19; opacity: 1; stroke-dasharray: none; }
+.theme-f1 .track-band{ paint-order: stroke; }
+.theme-f1 #trackEdge{ order: -1; }
+.theme-f1 .track-path{ stroke: rgba(243,227,218,0.35); stroke-width: 1.2; stroke-dasharray: 6 8; opacity: 1; }
+.theme-f1 .track-done{ stroke: var(--red-soft); stroke-width: 3.5; }
+@media (max-width: 700px){ .theme-f1 .track-band{ stroke-width: 10; } .theme-f1 .track-edge{ stroke-width: 12; } }
+
+/* F1: Ergebnis mit Zielflagge, Leader, Fastest Lap */
+.rb-flag{ display: inline-flex; align-items: center; gap: 8px; color: var(--cream) !important; }
+.rb-flag i{
+  width: 18px; height: 12px; border-radius: 1px; display: inline-block;
+  background-color: var(--cream);
+  background-image: linear-gradient(45deg, #142A1C 25%, transparent 25%, transparent 75%, #142A1C 75%),
+                    linear-gradient(45deg, #142A1C 25%, transparent 25%, transparent 75%, #142A1C 75%);
+  background-size: 6px 6px; background-position: 0 0, 3px 3px;
+}
+.rb-leader{
+  display: inline-block; margin-left: 10px; vertical-align: middle;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em;
+  background: var(--black); color: var(--cream); padding: 4px 7px; border-radius: 3px;
+}
+.rb-fl{ display: inline-flex; align-items: center; gap: 10px; }
+.rb-fl small{
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; line-height: 1;
+  background: #8E4FC2; color: #fff; padding: 5px 7px; border-radius: 3px;
+}
+@media (max-width: 700px){
+  .rb-leader{ display: none; }
+  .rb-fl{ flex-direction: column; align-items: flex-end; gap: 4px; padding: 8px 10px !important; }
+  .rb-fl small{ font-size: 8px; padding: 3px 5px; }
+  .hud .item:nth-of-type(5){ display: none; }
+}
+/* F1: Minimap unten rechts */
+.minimap{
+  position: fixed; right: 20px; bottom: 20px; z-index: 150; width: 220px;
+  background: rgba(14,26,18,0.92); border: 1px solid rgba(243,227,218,0.12); border-radius: 8px;
+  padding: 8px 12px 10px; box-shadow: 0 14px 34px rgba(5,15,9,0.45);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease, transform 0.4s var(--ease-out); pointer-events: none;
+}
+.minimap.visible{ opacity: 1; transform: none; }
+.mm-head{ display: flex; justify-content: space-between; gap: 8px; font-size: 9px; letter-spacing: 0.14em; color: rgba(243,227,218,0.5); margin-bottom: 4px; }
+.mm-head span:last-child{ color: var(--red-soft); font-weight: 700; }
+.minimap svg{ width: 100%; height: auto; display: block; overflow: visible; }
+.mm-track{ fill: none; stroke: rgba(243,227,218,0.22); stroke-width: 14; stroke-linejoin: round; }
+.mm-done{ fill: none; stroke: var(--red-soft); stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+.mm-dot{ fill: var(--cream); stroke: #0E1A12; stroke-width: 5; }
+@media (max-width: 700px){ .minimap{ width: 140px; right: 10px; bottom: 10px; padding: 6px 8px 8px; } .mm-head{ font-size: 8px; } }
