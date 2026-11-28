@@ -2117,3 +2117,37 @@ html.is-leaving body{ opacity: 0; transition: opacity 0.35s ease; }
 @media (prefers-reduced-motion: reduce){ .mc-glint, .mc-yachts{ animation: none; } }
 @media (max-width: 700px){ .start-lights i{ width: 16px; height: 16px; } .start-lights{ gap: 7px; padding: 9px 12px; } }
 #welcome .monaco-bg{ -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); }
+/* F1: echte Streckenform als Hintergrund */
+.theme-f1 .track-band{ display: block; stroke: #0E1A12; stroke-width: 16; opacity: 0.55; }
+.theme-f1 .track-edge{ display: block; stroke: rgba(243,227,218,0.16); stroke-width: 19; opacity: 1; stroke-dasharray: none; }
+.theme-f1 .track-band{ paint-order: stroke; }
+.theme-f1 #trackEdge{ order: -1; }
+.theme-f1 .track-path{ stroke: rgba(243,227,218,0.35); stroke-width: 1.2; stroke-dasharray: 6 8; opacity: 1; }
+.theme-f1 .track-done{ stroke: var(--red-soft); stroke-width: 3.5; }
+@media (max-width: 700px){ .theme-f1 .track-band{ stroke-width: 10; } .theme-f1 .track-edge{ stroke-width: 12; } }
+
+/* F1: Ergebnis mit Zielflagge, Leader, Fastest Lap */
+.rb-flag{ display: inline-flex; align-items: center; gap: 8px; color: var(--cream) !important; }
+.rb-flag i{
+  width: 18px; height: 12px; border-radius: 1px; display: inline-block;
+  background-color: var(--cream);
+  background-image: linear-gradient(45deg, #142A1C 25%, transparent 25%, transparent 75%, #142A1C 75%),
+                    linear-gradient(45deg, #142A1C 25%, transparent 25%, transparent 75%, #142A1C 75%);
+  background-size: 6px 6px; background-position: 0 0, 3px 3px;
+}
+.rb-leader{
+  display: inline-block; margin-left: 10px; vertical-align: middle;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em;
+  background: var(--black); color: var(--cream); padding: 4px 7px; border-radius: 3px;
+}
+.rb-fl{ display: inline-flex; align-items: center; gap: 10px; }
+.rb-fl small{
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; line-height: 1;
+  background: #8E4FC2; color: #fff; padding: 5px 7px; border-radius: 3px;
+}
+@media (max-width: 700px){
+  .rb-leader{ display: none; }
+  .rb-fl{ flex-direction: column; align-items: flex-end; gap: 4px; padding: 8px 10px !important; }
+  .rb-fl small{ font-size: 8px; padding: 3px 5px; }
+  .hud .item:nth-of-type(5){ display: none; }
+}

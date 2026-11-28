@@ -7,10 +7,10 @@
 <title>Über mich — Larissa Vock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg?v=202611281017" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=202611281017" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202611281017">
-<link rel="stylesheet" href="style.css?v=202611281017">
+<link rel="icon" href="favicon.svg?v=202611281026" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=202611281026" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202611281026">
+<link rel="stylesheet" href="style.css?v=202611281026">
 </head>
 <body class="theme-f1">
 
@@ -49,6 +49,7 @@
     <span class="item"><i>ZEIT</i><b class="val" id="clockDisplay">0:00.000</b></span>
     <span class="item"><i>GANG</i><b class="val" id="altDisplay">N</b></span>
     <span class="item"><i>TEMPO</i><b class="val" id="speedDisplay">0 KM/H</b></span>
+    <span class="item"><i>RUNDE</i><b class="val">78/78</b></span>
   </span>
   <span class="hud-live mono"><i></i>LIVE</span>
   <div class="hud-bar"><span id="hudBar"></span></div>
@@ -244,8 +245,8 @@
       <div class="eyebrow lt mono"><span class="lt-num">ZIEL</span><span class="lt-txt">KARIERTE FLAGGE</span></div>
       <h2 data-split>Ziel!</h2>
       <div class="result-board">
-        <div class="rb-head mono"><span>ERGEBNIS · GRAND PRIX DE MONACO</span><span>INOFFIZIELL</span></div>
-        <div class="rb-row"><span class="rb-rank mono">P1</span><span class="rb-name"><b>VOCK</b> Larissa</span><span class="rb-nat mono">SUI</span><span class="rb-time mono" id="raceTime">00:00.00</span></div>
+        <div class="rb-head mono"><span>ERGEBNIS · GRAND PRIX DE MONACO</span><span class="rb-flag"><i aria-hidden="true"></i>RUNDE 78/78</span></div>
+        <div class="rb-row"><span class="rb-rank mono">P1</span><span class="rb-name"><b>VOCK</b> Larissa <span class="rb-leader mono">LEADER</span></span><span class="rb-nat mono">SUI</span><span class="rb-time rb-fl mono"><small>FASTEST LAP</small><span id="raceTime">0:00.000</span></span></div>
       </div>
       <p class="desc">
         Und nun stehe ich hier, mitten im Studium für Kommunikation und Medien und mit einigen
@@ -279,65 +280,92 @@
   const RACE_TIME = 70 + Math.random() * 4.999;
 
   const n = sections.length - 1;
-  const INSET = 40; // Einrückung in viewBox-Einheiten (0-1000), verhindert Anschnitt am Rand
-  const ys = [];
-  for (let i = 0; i <= n; i++){
-    ys.push(INSET + (i / n) * (1000 - 2 * INSET));
-  }
-  const xs = [12, 88, 22, 95, 8, 78, 30];
-  while (xs.length < n + 1) xs.push(xs[xs.length % 7]);
+  // Circuit de Monaco: Mittellinie der echten Strecke (in Fahrtrichtung, ab Start/Ziel)
+  const MONACO = [
+    [300,250],[330,200],[370,152],[410,126],[440,118],
+    [470,128],[510,165],[560,212],[610,250],[660,276],[720,298],[770,316],
+    [795,298],[801,262],[800,226],
+    [815,202],[850,189],[900,184],[950,184],[975,192],
+    [971,216],[960,250],[952,284],
+    [963,296],[973,276],[980,252],[994,241],[1015,238],[1031,249],
+    [1020,274],[990,296],[940,325],[880,358],[830,382],
+    [780,370],[730,345],[690,322],
+    [650,302],[616,300],[604,276],[598,256],
+    [560,226],[512,192],[470,176],
+    [420,192],[385,234],[350,274],[315,302],
+    [300,340],[294,380],[290,420],[285,450],
+    [258,456],[228,441],[206,416],
+    [224,372],[254,322],[282,276]
+  ];
+  // Index der Kurven: Start, Sainte Dévote, Casino, Fairmont Hairpin, Tunnel, Ziel
+  const CORNERS = [0, 4, 14, 22, 33, MONACO.length];
   const trackSvg = document.getElementById('trackSvg');
   const trackBand = document.getElementById('trackBand');
   const trackEdge = document.getElementById('trackEdge');
   const trackDone = document.getElementById('trackDone');
-  let VW = 100, VH = 1000, totalLength = 1, gateLens = [];
+  let VW = 100, VH = 1000, totalLength = 1, gateLens = [], gatePts = [];
 
-  // Strecke in echten Pixelkoordinaten, damit Linien nicht verzerrt werden
+  // Strecke auf den Bildschirm einpassen (im Hochformat um 90° gedreht)
   function buildTrack(){
     VW = window.innerWidth;
     VH = window.innerHeight - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h') || 68);
     trackSvg.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
-    const X = v => (v / 100 * VW).toFixed(1);
-    const Y = v => (v / 1000 * VH).toFixed(1);
-    let d = `M ${X(xs[0])} ${Y(ys[0])}`;
-    for (let i = 0; i < n; i++){
-      const cy = (ys[i] + ys[i + 1]) / 2;
-      d += ` C ${X(xs[i])} ${Y(cy)}, ${X(xs[i + 1])} ${Y(cy)}, ${X(xs[i + 1])} ${Y(ys[i + 1])}`;
+    const portrait = VH > VW * 1.1;
+    const raw = MONACO.map(([x, y]) => portrait ? [460 - y, x] : [x, y]);
+    const minX = Math.min(...raw.map(p => p[0])), maxX = Math.max(...raw.map(p => p[0]));
+    const minY = Math.min(...raw.map(p => p[1])), maxY = Math.max(...raw.map(p => p[1]));
+    const padX = VW * (portrait ? 0.1 : 0.07), padY = VH * 0.1;
+    const sc = Math.min((VW - 2 * padX) / (maxX - minX), (VH - 2 * padY) / (maxY - minY));
+    const ox = (VW - (maxX - minX) * sc) / 2, oy = (VH - (maxY - minY) * sc) / 2;
+    const pts = raw.map(([x, y]) => [ox + (x - minX) * sc, oy + (y - minY) * sc]);
+    // geschlossene, weiche Kurve (Catmull-Rom)
+    const N = pts.length, P = k => pts[(k + N) % N];
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let k = 0; k < N; k++){
+      const p0 = P(k - 1), p1 = P(k), p2 = P(k + 1), p3 = P(k + 2);
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
     }
     [trackPath, trackBand, trackEdge, trackDone].forEach(el => el.setAttribute('d', d));
     totalLength = trackPath.getTotalLength();
-    // Pfadlänge am jeweiligen Tor (y ist entlang der Strecke steigend)
-    gateLens = ys.map(yv => {
-      const target = yv / 1000 * VH;
-      let lo = 0, hi = totalLength;
-      for (let it = 0; it < 28; it++){
-        const mid = (lo + hi) / 2;
-        if (trackPath.getPointAtLength(mid).y < target) lo = mid; else hi = mid;
-      }
-      return (lo + hi) / 2;
-    });
-    gateLens[0] = 0;
-    gateLens[gateLens.length - 1] = totalLength;
+    // Länge entlang der Strecke an jeder Kurve
+    const segLen = [0];
+    let acc = 0;
+    for (let k = 0; k < N; k++){
+      const a = P(k), b = P(k + 1);
+      acc += Math.hypot(b[0] - a[0], b[1] - a[1]);
+      segLen.push(acc);
+    }
+    gateLens = CORNERS.map(c => segLen[c] / acc * totalLength);
+    gateLens[0] = 0; gateLens[gateLens.length - 1] = totalLength;
+    gatePts = CORNERS.map(c => P(c % N));
     trackDone.style.strokeDasharray = totalLength;
     trackDone.style.strokeDashoffset = totalLength;
+    // Marker an die Kurven setzen
+    if (typeof checkpointEls !== 'undefined') placeGates();
   }
 
   const starthaus = document.getElementById('starthaus');
-  starthaus.style.left = xs[0] + '%';
-  starthaus.style.top = (ys[0] / 10) + '%';
-
-  const checkpointEls = sections.map((sec, i) => {
+  let checkpointEls;
+  checkpointEls = sections.map((sec, i) => {
     if (i === 0){ return starthaus; }
     const gate = document.createElement('div');
     gate.className = 'gate';
-    gate.style.left = xs[i] + '%';
-    gate.style.top = (ys[i] / 10) + '%';
     gate.innerHTML = '<span class="gate-poles"></span><span class="gate-tick"></span><span class="gate-label mono"><b>0' + i + '</b> ' + sec.dataset.checkpoint.toUpperCase() + ' <em class="gate-time"></em></span>';
     if (i === sections.length - 1){ gate.classList.add('finish-gate'); gate.innerHTML = '<span class="gate-poles"></span><span class="gate-tick"></span><span class="gate-label mono"><b>ZIEL</b> <em class="gate-time"></em></span>'; }
-    if (xs[i] > 60) gate.classList.add('label-left');
     trackGatesBg.appendChild(gate);
     return gate;
   });
+  function placeGates(){
+    const cx = VW / 2;
+    checkpointEls.forEach((g, i) => {
+      const [x, y] = gatePts[i];
+      g.style.left = (x / VW * 100) + '%';
+      g.style.top = (y / VH * 100) + '%';
+      g.classList.toggle('label-left', i === checkpointEls.length - 1 ? true : x > cx);
+    });
+  }
 
   function formatTime(t){
     const m = Math.floor(t / 60);
@@ -575,7 +603,7 @@
   </div>
 </footer>
 
-<script src="lenis.min.js?v=202611281017"></script>
-<script src="motion.js?v=202611281017"></script>
+<script src="lenis.min.js?v=202611281026"></script>
+<script src="motion.js?v=202611281026"></script>
 </body>
 </html>
