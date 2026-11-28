@@ -7,10 +7,10 @@
 <title>Über mich — Larissa Vock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg?v=202611281026" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=202611281026" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202611281026">
-<link rel="stylesheet" href="style.css?v=202611281026">
+<link rel="icon" href="favicon.svg?v=202611281033" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=202611281033" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=202611281033">
+<link rel="stylesheet" href="style.css?v=202611281033">
 </head>
 <body class="theme-f1">
 
@@ -39,6 +39,11 @@
 
 <div class="track-markers" id="trackMarkers" aria-hidden="true">
   <div class="racer" id="racer"><span class="racer-dot"></span><span class="racer-tag mono">VOC</span></div>
+</div>
+
+<div class="minimap" id="minimap" aria-hidden="true">
+  <div class="mm-head mono"><span>MONACO</span><span id="mmCorner">START</span></div>
+  <svg viewBox="0 0 900 400"><path class="mm-track" id="mmTrack" d=""></path><path class="mm-done" id="mmDone" d=""></path><circle class="mm-dot" id="mmDot" r="14"></circle></svg>
 </div>
 
 <div class="hud" id="hud" aria-hidden="true">
@@ -103,9 +108,9 @@
     </div>
   </section>
 
-  <section id="erfahrung" class="alt" data-checkpoint="Sainte Dévote">
+  <section id="erfahrung" class="alt" data-checkpoint="Casino">
     <div class="content-block cv-block">
-    <div class="eyebrow lt mono"><span class="lt-num">01</span><span class="lt-txt">SAINTE DÉVOTE</span></div>
+    <div class="eyebrow lt mono"><span class="lt-num">01</span><span class="lt-txt">CASINO</span></div>
     <h2 data-split>Berufserfahrung</h2>
 
     <div class="cv-list">
@@ -150,9 +155,9 @@
     </div>
   </section>
 
-  <section id="ausbildung" class="align-right" data-checkpoint="Casino">
+  <section id="ausbildung" class="align-right" data-checkpoint="Fairmont Hairpin">
     <div class="content-block edu-block">
-    <div class="eyebrow lt mono"><span class="lt-num">02</span><span class="lt-txt">CASINO</span></div>
+    <div class="eyebrow lt mono"><span class="lt-num">02</span><span class="lt-txt">FAIRMONT HAIRPIN</span></div>
     <h2 data-split>Ausbildung</h2>
     <div class="edu-grid">
       <article class="edu-tile is-current">
@@ -169,9 +174,9 @@
     </div>
   </section>
 
-  <section id="skills" class="alt" data-checkpoint="Fairmont Hairpin">
+  <section id="skills" class="alt" data-checkpoint="Tunnel">
     <div class="content-block skills-block">
-    <div class="eyebrow lt mono"><span class="lt-num">03</span><span class="lt-txt">FAIRMONT HAIRPIN</span></div>
+    <div class="eyebrow lt mono"><span class="lt-num">03</span><span class="lt-txt">TUNNEL</span></div>
     <h2 data-split>Kompetenzen</h2>
     <div class="sk-grid">
       <div class="sk-cell">
@@ -216,9 +221,9 @@
     </div>
   </section>
 
-  <section class="align-right" data-checkpoint="Tunnel">
+  <section class="align-right" data-checkpoint="Piscine">
     <div class="content-block">
-    <div class="eyebrow lt mono"><span class="lt-num">04</span><span class="lt-txt">TUNNEL</span></div>
+    <div class="eyebrow lt mono"><span class="lt-num">04</span><span class="lt-txt">PISCINE</span></div>
     <h2 data-split>Neben der Strecke</h2>
     <p class="desc">Abseits vom Beruf treiben mich vor allem drei Dinge an: Sport, Musik und das Reisen.</p>
 
@@ -242,11 +247,11 @@
 
   <section id="ziel" data-checkpoint="Ziel">
     <div class="ziel-copy content-block">
-      <div class="eyebrow lt mono"><span class="lt-num">ZIEL</span><span class="lt-txt">KARIERTE FLAGGE</span></div>
+      <div class="eyebrow lt mono"><span class="lt-num">ZIEL</span><span class="lt-txt">CHEQUERED FLAG</span></div>
       <h2 data-split>Ziel!</h2>
       <div class="result-board">
         <div class="rb-head mono"><span>ERGEBNIS · GRAND PRIX DE MONACO</span><span class="rb-flag"><i aria-hidden="true"></i>RUNDE 78/78</span></div>
-        <div class="rb-row"><span class="rb-rank mono">P1</span><span class="rb-name"><b>VOCK</b> Larissa <span class="rb-leader mono">LEADER</span></span><span class="rb-nat mono">SUI</span><span class="rb-time rb-fl mono"><small>FASTEST LAP</small><span id="raceTime">0:00.000</span></span></div>
+        <div class="rb-row"><span class="rb-rank mono">P1</span><span class="rb-name"><b>VOCK</b> Larissa <span class="rb-leader mono">LEADER</span></span><span class="rb-nat mono">SUI</span><span class="rb-time rb-fl mono"><small>FASTEST LAP</small></span></div>
       </div>
       <p class="desc">
         Und nun stehe ich hier, mitten im Studium für Kommunikation und Medien und mit einigen
@@ -297,8 +302,8 @@
     [258,456],[228,441],[206,416],
     [224,372],[254,322],[282,276]
   ];
-  // Index der Kurven: Start, Sainte Dévote, Casino, Fairmont Hairpin, Tunnel, Ziel
-  const CORNERS = [0, 4, 14, 22, 33, MONACO.length];
+  // Index der Kurven: Start, Casino, Fairmont Hairpin, Tunnel, Piscine, Ziel
+  const CORNERS = [0, 14, 22, 33, 47, MONACO.length];
   const trackSvg = document.getElementById('trackSvg');
   const trackBand = document.getElementById('trackBand');
   const trackEdge = document.getElementById('trackEdge');
@@ -345,6 +350,22 @@
     // Marker an die Kurven setzen
     if (typeof checkpointEls !== 'undefined') placeGates();
   }
+
+  // Minimap: ganze Strecke immer sichtbar
+  const mmTrack = document.getElementById('mmTrack'), mmDone = document.getElementById('mmDone'), mmDot = document.getElementById('mmDot');
+  const minimap = document.getElementById('minimap'), mmCorner = document.getElementById('mmCorner');
+  let mmLen = 1;
+  (function(){
+    const pts = MONACO.map(([x, y]) => [x - 170, y - 80]), N = pts.length, P = k => pts[(k + N) % N];
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let k = 0; k < N; k++){
+      const p0 = P(k - 1), p1 = P(k), p2 = P(k + 1), p3 = P(k + 2);
+      d += ` C ${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6}, ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6}, ${p2[0]} ${p2[1]}`;
+    }
+    mmTrack.setAttribute('d', d); mmDone.setAttribute('d', d);
+    mmLen = mmTrack.getTotalLength();
+    mmDone.style.strokeDasharray = mmLen; mmDone.style.strokeDashoffset = mmLen;
+  })();
 
   const starthaus = document.getElementById('starthaus');
   let checkpointEls;
@@ -446,6 +467,9 @@
     racer.style.left = (pt.x / VW * 100) + '%';
     racer.style.top = (pt.y / VH * 100) + '%';
     trackDone.style.strokeDashoffset = totalLength - curLen;
+    const mmL = progress * mmLen, mmP = mmTrack.getPointAtLength(mmL);
+    mmDone.style.strokeDashoffset = mmLen - mmL;
+    mmDot.setAttribute('cx', mmP.x); mmDot.setAttribute('cy', mmP.y);
     hudBar.style.width = (progress * 100) + '%';
 
     const aheadLen = Math.min(curLen + 2, totalLength);
@@ -457,7 +481,7 @@
 
     const t = progress * RACE_TIME;
     clock.textContent = formatTime(t);
-    raceTime.textContent = formatTime(t);
+    if (raceTime) raceTime.textContent = formatTime(t);
 
     // Tempo wie in Monaco: langsame Kurven (Hairpin ~50 km/h), Höchsttempo im Tunnel (~290 km/h)
     const SPEEDS = [0, 105, 175, 50, 290, 265];
@@ -498,6 +522,8 @@
     checkpointEls.forEach((g, i) => g.classList.toggle('active', i === idx));
     splitLabel.textContent = current.dataset.checkpoint.toUpperCase();
     hud.classList.toggle('visible', started && idx !== sections.length - 1);
+    minimap.classList.toggle('visible', started);
+    mmCorner.textContent = current.dataset.checkpoint.toUpperCase();
   }
 
   let ticking = false;
@@ -603,7 +629,7 @@
   </div>
 </footer>
 
-<script src="lenis.min.js?v=202611281026"></script>
-<script src="motion.js?v=202611281026"></script>
+<script src="lenis.min.js?v=202611281033"></script>
+<script src="motion.js?v=202611281033"></script>
 </body>
 </html>
