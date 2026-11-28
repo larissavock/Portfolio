@@ -1922,6 +1922,7 @@ html.is-leaving body{ opacity: 0; transition: opacity 0.35s ease; }
 .lang-lvl{ font-size: 11px; letter-spacing: 0.08em; color: rgba(243,227,218,0.7); min-width: 11ch; text-align: right; }
 .cefr{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
 .cefr i{ height: 6px; border-radius: 2px; background: rgba(243,227,218,0.12); transition: background 0.4s ease; }
+.content-block.in .cefr[data-level="3"] i:nth-child(-n+3),
 .content-block.in .cefr[data-level="4"] i:nth-child(-n+4),
 .content-block.in .cefr[data-level="5"] i:nth-child(-n+5),
 .content-block.in .cefr[data-level="7"] i{ background: var(--red-soft); }
