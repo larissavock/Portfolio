@@ -1,9 +1,10 @@
 /* Desktop-Look: Uhr und verschiebbare Fenster/Icons (Startseite & Kontakt) */
 (function(){
+  var LOC = document.documentElement.lang === 'en' ? 'en-GB' : 'de-CH';
   /* Uhr (Zürcher Zeit) */
   var clock = document.getElementById('dtClock');
-  var fmtDay = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', weekday: 'short', day: 'numeric', month: 'short' });
-  var fmtTime = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit' });
+  var fmtDay = new Intl.DateTimeFormat(LOC, { timeZone: 'Europe/Zurich', weekday: 'short', day: 'numeric', month: 'short' });
+  var fmtTime = new Intl.DateTimeFormat(LOC, { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit' });
   function tick(){
     var now = new Date();
     clock.textContent = fmtDay.format(now).replace(/\./g, '').replace(',', '') + ' · ' + fmtTime.format(now);

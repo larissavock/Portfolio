@@ -2167,3 +2167,31 @@ html.is-leaving body{ opacity: 0; transition: opacity 0.35s ease; }
 .mm-done{ fill: none; stroke: var(--red-soft); stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
 .mm-dot{ fill: var(--cream); stroke: #0E1A12; stroke-width: 5; }
 @media (max-width: 700px){ .minimap{ width: 140px; right: 10px; bottom: 10px; padding: 6px 8px 8px; } .mm-head{ font-size: 8px; } }
+
+/* Sprachschalter DE / EN */
+.lang-switch{ display: flex; align-items: center; gap: 2px; margin-left: 6px; padding-left: 16px; border-left: 1px solid rgba(31,59,41,0.2); }
+.lang-switch a, .lang-switch span{ font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.06em; padding: 3px 6px; border-radius: 4px; border: none !important; }
+.lang-switch a{ color: rgba(30,43,33,0.5); text-decoration: none; }
+.lang-switch a:hover{ color: var(--black); }
+.lang-switch .is-current{ background: var(--black); color: var(--cream); }
+.dt-lang{ gap: 2px; padding: 8px 10px; }
+.dt-lang a, .dt-lang span{ font-weight: 700; font-size: 12px; letter-spacing: 0.06em; padding: 4px 7px; border-radius: 5px; }
+.dt-lang a{ color: rgba(31,59,41,0.5); text-decoration: none; }
+.dt-lang a:hover{ color: var(--black); }
+.dt-lang .is-current{ background: var(--black); color: var(--cream); }
+@media (max-width: 640px){
+  .lang-switch{ margin-left: 0; padding-left: 8px; }
+  .lang-switch a, .lang-switch span{ font-size: 10px; padding: 2px 4px; }
+}
+@media (max-width: 899px){ .dt-lang{ padding: 6px 8px; } }
+@media (max-width: 640px){
+  .nav-links a{ white-space: nowrap; }
+}
+@media (max-width: 400px){
+  .site-nav{ padding-left: 10px !important; padding-right: 10px !important; }
+  .site-nav .logo{ font-size: 15px; }
+  .nav-links{ gap: 9px; }
+  .nav-links a{ font-size: 9px; letter-spacing: 0.02em; }
+  .lang-switch{ padding-left: 6px; gap: 0; }
+  .lang-switch a, .lang-switch span{ font-size: 9px; padding: 2px 3px; }
+}
